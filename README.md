@@ -1,25 +1,44 @@
-# Photo2MP4
+# Photo2MP4 · «Третье сердце»
 
-A small Russian-language web app that animates an uploaded photograph into an MP4 using fal.ai Kling image-to-video.
+Веб-студия для создания коротких кинематографических сцен и сборки собственного сериального проекта. В проект добавлена отдельная производственная страница **«Третье сердце»** с карточками персонажей, сценарием первой серии, режиссёрскими промптами и последовательной генерацией сцен через Kling image-to-video (fal.ai).
 
-## Run locally
+## Возможности
 
-1. Install Node.js 20+.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and set `FAL_KEY`.
-4. Run `npm start` and open http://localhost:3000.
+- Исходная страница Photo2MP4 для анимации одной фотографии сохранена.
+- Студия сериала доступна по адресу `/series.html`.
+- Первая серия «Новая жизнь» разбита на 6 сцен.
+- Для каждой сцены можно загрузить референс-кадр, изменить промпт и выбрать 5/10/15 секунд.
+- Можно запускать сцены по одной или последовательно; готовые клипы доступны по отдельным MP4-ссылкам.
+- Серверный endpoint: `POST /api/series/generate`.
+- API-ключ хранится только в переменных окружения сервера.
 
-Get an API key from [fal.ai](https://fal.ai/dashboard/keys). Keep it server-side; never commit it to GitHub or expose it in browser code.
+## Локальный запуск
 
-## Deploy
+1. Node.js 20+.
+2. `npm install`.
+3. Скопируйте `.env.example` в `.env` и укажите `FAL_KEY`.
+4. `npm start`, затем откройте `http://localhost:3000/series.html`.
 
-Deploy as a Node web service on Render:
+Получить ключ можно в [fal.ai Dashboard](https://fal.ai/dashboard/keys). Никогда не добавляйте ключ в GitHub, HTML или клиентский JavaScript.
+
+## Render
+
+- Runtime: Node
 - Build command: `npm install`
 - Start command: `npm start`
-- Environment variable: `FAL_KEY` (add it in Render dashboard; do not put the value in this repository).
+- Environment: `FAL_KEY` — добавить вручную в Render Dashboard → Environment.
+- После deploy открыть `https://ВАШ-ДОМЕН/series.html`.
 
-The app accepts JPG, PNG and WEBP images up to 20 MB. Generation uses `fal-ai/kling-video/v3/standard/image-to-video`; charges are billed by fal.ai based on model duration and pricing. Generated video is returned as an MP4 URL.
+## Генерация и стоимость
+
+Каждая сцена отправляется в `fal-ai/kling-video/v3/standard/image-to-video`. Использование модели и загрузка исходного изображения могут тарифицироваться fal.ai. Последовательный запуск шести сцен создаёт шесть отдельных клипов и может привести к шести платным запросам. Сначала рекомендуется проверить одну сцену.
+
+Kling генерирует видео по изображению и промпту. Диалоги в интерфейсе — сценарные реплики для дальнейшего дубляжа/монтажа: текущая интеграция не обещает синхронизированную русскую актёрскую речь и не склеивает шесть клипов в один финальный фильм.
+
+## Персонажи и референсы
+
+Эрика, Моника, Ашот, Сергей, Владимир и Артур описаны в интерфейсе. Чтобы сохранять внешность между сценами, загружайте подходящие референс-кадры одних и тех же персонажей. Образ Владимира в проекте помечен как предварительный и может быть скорректирован.
 
 ## Privacy
 
-The uploaded image is sent to fal.ai for generation. Do not upload images unless you have permission from the people shown.
+Загруженные изображения отправляются провайдеру fal.ai для генерации. Загружайте только изображения, на использование которых у вас есть разрешение.
